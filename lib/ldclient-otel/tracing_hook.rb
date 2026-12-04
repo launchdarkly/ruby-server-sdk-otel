@@ -33,7 +33,13 @@ module LaunchDarkly
       attr_reader :include_variant
 
       #
-      # Optional environment ID to include as feature_flag.set.id attribute.
+      # Optional environment ID to include as the feature_flag.set.id attribute.
+      #
+      # SDK versions which report the environment ID to hooks do so automatically, so this option is only required
+      # for SDK versions which do not. When both are available, this option takes precedence.
+      #
+      # The value must be a non-empty string. Any other value is ignored, which is equivalent to not specifying an
+      # environment ID at all.
       #
       # @return [String, nil]
       #
@@ -150,11 +156,19 @@ module LaunchDarkly
 
         event['feature_flag.result.variationIndex'] = detail.variation_index if detail.variation_index
 
-        event['feature_flag.set.id'] = @config.environment_id if @config.environment_id
+        environment_id = @config.environment_id || series_environment_id(evaluation_series_context)
+        event['feature_flag.set.id'] = environment_id if environment_id
 
         span.add_event('feature_flag', attributes: event)
 
         data
+      end
+
+      private def series_environment_id(evaluation_series_context)
+        return nil unless evaluation_series_context.respond_to?(:environment_id)
+
+        environment_id = evaluation_series_context.environment_id
+        environment_id if environment_id.is_a?(String) && !environment_id.empty?
       end
     end
   end

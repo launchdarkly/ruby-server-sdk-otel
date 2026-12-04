@@ -200,6 +200,59 @@ RSpec.describe LaunchDarkly::Otel do
       end
     end
 
+    context 'with environment_id from the evaluation series context' do
+      let(:context) { LaunchDarkly::LDContext.create({key: 'org-key', kind: 'org'}) }
+      let(:detail) { LaunchDarkly::EvaluationDetail.new(true, 0, LaunchDarkly::EvaluationReason.fallthrough) }
+
+      def series_context(environment_id)
+        LaunchDarkly::Interfaces::Hooks::EvaluationSeriesContext.new('boolean', context, false, :variation, environment_id)
+      end
+
+      def set_id_for(hook, evaluation_series_context)
+        tracer.in_span('toplevel') do |span|
+          hook.after_evaluation(evaluation_series_context, {}, detail)
+        end
+
+        exporter.finished_spans[0].events[0].attributes['feature_flag.set.id']
+      end
+
+      it 'includes the environment_id from the evaluation series context' do
+        hook = LaunchDarkly::Otel::TracingHook.new
+
+        expect(set_id_for(hook, series_context('series-env-id'))).to eq 'series-env-id'
+      end
+
+      it 'prefers the configured environment_id over the evaluation series context' do
+        options = LaunchDarkly::Otel::TracingHookOptions.new({environment_id: 'configured-env-id'})
+        hook = LaunchDarkly::Otel::TracingHook.new(options)
+
+        expect(set_id_for(hook, series_context('series-env-id'))).to eq 'configured-env-id'
+      end
+
+      it 'uses the evaluation series context when the configured environment_id is invalid' do
+        options = LaunchDarkly::Otel::TracingHookOptions.new({environment_id: ''})
+        hook = LaunchDarkly::Otel::TracingHook.new(options)
+
+        expect(set_id_for(hook, series_context('series-env-id'))).to eq 'series-env-id'
+      end
+
+      [nil, ''].each do |environment_id|
+        it "omits feature_flag.set.id when the evaluation series context environment_id is #{environment_id.inspect}" do
+          hook = LaunchDarkly::Otel::TracingHook.new
+
+          expect(set_id_for(hook, series_context(environment_id))).to be_nil
+        end
+      end
+
+      it 'omits feature_flag.set.id when the evaluation series context does not support environment_id' do
+        legacy_series_context = Struct.new(:key, :context, :default_value, :method)
+          .new('boolean', context, false, :variation)
+        hook = LaunchDarkly::Otel::TracingHook.new
+
+        expect(set_id_for(hook, legacy_series_context)).to be_nil
+      end
+    end
+
     context 'with inExperiment and variationIndex' do
       let(:hook) { LaunchDarkly::Otel::TracingHook.new }
       let(:config) { LaunchDarkly::Config.new({data_source: td, hooks: [hook]}) }
