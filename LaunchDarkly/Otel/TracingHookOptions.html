@@ -158,7 +158,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Optional environment ID to include as feature_flag.set.id attribute.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Optional environment ID to include as the feature_flag.set.id attribute.</p></div></span>
   
 </li>
 
@@ -399,16 +399,16 @@
       <pre class="lines">
 
 
-59
-60
-61
-62
-63
-64
-65</pre>
+65
+66
+67
+68
+69
+70
+71</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 59</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 65</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_opts'>opts</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span><span class='rparen'>)</span>
   <span class='ivar'>@add_spans</span> <span class='op'>=</span> <span class='id identifier rubyid_opts'>opts</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:add_spans</span><span class='comma'>,</span> <span class='kw'>nil</span><span class='rparen'>)</span>
@@ -497,7 +497,11 @@ are always added and are unaffected by this setting.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Optional environment ID to include as feature_flag.set.id attribute.</p>
+    <p>Optional environment ID to include as the feature_flag.set.id attribute.</p>
+<p>SDK versions which report the environment ID to hooks do so automatically, so this option is only required
+for SDK versions which do not. When both are available, this option takes precedence.</p>
+<p>The value must be a non-empty string. Any other value is ignored, which is equivalent to not specifying an
+environment ID at all.</p>
 
   </div>
 </div>
@@ -523,12 +527,12 @@ are always added and are unaffected by this setting.</p>
       <pre class="lines">
 
 
-40
-41
-42</pre>
+46
+47
+48</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 40</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 46</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_environment_id'>environment_id</span>
   <span class='ivar'>@environment_id</span>
@@ -686,12 +690,12 @@ are always added and are unaffected by this setting.</p>
       <pre class="lines">
 
 
-47
-48
-49</pre>
+53
+54
+55</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_logger'>logger</span>
   <span class='ivar'>@logger</span>
@@ -707,9 +711,9 @@ are always added and are unaffected by this setting.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Nov 20 19:07:27 2026 by
+  Generated on Fri Dec  4 22:08:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.1.7).
+  0.9.46 (ruby-3.1.7).
 </div>
 
     </div>

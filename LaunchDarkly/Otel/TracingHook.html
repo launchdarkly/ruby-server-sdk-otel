@@ -261,13 +261,13 @@
       <pre class="lines">
 
 
-82
-83
-84
-85</pre>
+88
+89
+90
+91</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 82</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 88</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_config'>config</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="TracingHookOptions.html" title="LaunchDarkly::Otel::TracingHookOptions (class)">TracingHookOptions</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="TracingHookOptions.html#initialize-instance_method" title="LaunchDarkly::Otel::TracingHookOptions#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='rparen'>)</span><span class='rparen'>)</span>
   <span class='ivar'>@config</span> <span class='op'>=</span> <span class='id identifier rubyid_config'>config</span>
@@ -375,12 +375,6 @@ modified.</p>
       <pre class="lines">
 
 
-132
-133
-134
-135
-136
-137
 138
 139
 140
@@ -401,10 +395,17 @@ modified.</p>
 155
 156
 157
-158</pre>
+158
+159
+160
+161
+162
+163
+164
+165</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 132</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 138</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_after_evaluation'>after_evaluation</span><span class='lparen'>(</span><span class='id identifier rubyid_evaluation_series_context'>evaluation_series_context</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_detail'>detail</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='symbol'>:span</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>OpenTelemetry</span><span class='op'>::</span><span class='const'>Trace</span><span class='op'>::</span><span class='const'>Span</span><span class='rparen'>)</span>
@@ -427,7 +428,8 @@ modified.</p>
 
   <span class='id identifier rubyid_event'>event</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>feature_flag.result.variationIndex</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_detail'>detail</span><span class='period'>.</span><span class='id identifier rubyid_variation_index'>variation_index</span> <span class='kw'>if</span> <span class='id identifier rubyid_detail'>detail</span><span class='period'>.</span><span class='id identifier rubyid_variation_index'>variation_index</span>
 
-  <span class='id identifier rubyid_event'>event</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>feature_flag.set.id</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='ivar'>@config</span><span class='period'>.</span><span class='id identifier rubyid_environment_id'>environment_id</span> <span class='kw'>if</span> <span class='ivar'>@config</span><span class='period'>.</span><span class='id identifier rubyid_environment_id'>environment_id</span>
+  <span class='id identifier rubyid_environment_id'>environment_id</span> <span class='op'>=</span> <span class='ivar'>@config</span><span class='period'>.</span><span class='id identifier rubyid_environment_id'>environment_id</span> <span class='op'>||</span> <span class='id identifier rubyid_series_environment_id'>series_environment_id</span><span class='lparen'>(</span><span class='id identifier rubyid_evaluation_series_context'>evaluation_series_context</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_event'>event</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>feature_flag.set.id</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_environment_id'>environment_id</span> <span class='kw'>if</span> <span class='id identifier rubyid_environment_id'>environment_id</span>
 
   <span class='id identifier rubyid_span'>span</span><span class='period'>.</span><span class='id identifier rubyid_add_event'>add_event</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>feature_flag</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='label'>attributes:</span> <span class='id identifier rubyid_event'>event</span><span class='rparen'>)</span>
 
@@ -513,22 +515,22 @@ of the previous stage for a series. The input record should not be modified.</p>
       <pre class="lines">
 
 
-106
-107
-108
-109
-110
-111
 112
 113
 114
 115
 116
 117
-118</pre>
+118
+119
+120
+121
+122
+123
+124</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 106</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 112</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_before_evaluation'>before_evaluation</span><span class='lparen'>(</span><span class='id identifier rubyid_evaluation_series_context'>evaluation_series_context</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span> <span class='kw'>unless</span> <span class='ivar'>@config</span><span class='period'>.</span><span class='id identifier rubyid_add_spans'>add_spans</span>
@@ -585,12 +587,12 @@ of the previous stage for a series. The input record should not be modified.</p>
       <pre class="lines">
 
 
-92
-93
-94</pre>
+98
+99
+100</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 92</span>
+      <pre class="code"><span class="info file"># File 'lib/ldclient-otel/tracing_hook.rb', line 98</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_metadata'>metadata</span>
   <span class='const'><span class='object_link'><a href="../../LaunchDarkly.html" title="LaunchDarkly (module)">LaunchDarkly</a></span></span><span class='op'>::</span><span class='const'>Interfaces</span><span class='op'>::</span><span class='const'>Hooks</span><span class='op'>::</span><span class='const'>Metadata</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>LaunchDarkly Tracing Hook</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
@@ -605,9 +607,9 @@ of the previous stage for a series. The input record should not be modified.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Nov 20 19:07:27 2026 by
+  Generated on Fri Dec  4 22:08:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.1.7).
+  0.9.46 (ruby-3.1.7).
 </div>
 
     </div>
